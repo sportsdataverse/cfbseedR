@@ -351,7 +351,7 @@ cfb_standings <- function(games,
 #'   `sov`, `sos`, `pd`, and a `sim` or `season` id column). An optional
 #'   `division` column - which [cfb_standings()] carries over from its
 #'   `teams` input - restricts seeding to FBS teams: a row whose `division`
-#'   is anything other than `"FBS"` (compared without regard to case, so
+#'   is anything other than `"FBS"` (compared without regard to case or surrounding spaces, so
 #'   `"FCS"`, `"fcs"`, `"II"` all count) is never seeded, neither as an
 #'   automatic qualifier nor at large, whatever its rank or record. `NA`
 #'   counts as unknown and stays eligible; without the column every row is
@@ -416,15 +416,18 @@ cfb_playoff_seeds <- function(standings, rankings = NULL, playoff_seeds = 12L,
     # `teams` by cfb_standings()) other than "FBS" (any case) takes the team
     # out of seeding entirely - ranked or not, champion or not. A missing
     # value is unknown, not non-FBS, and no column means no filter at all.
-    seedable <- if ("division" %in% names(st)) {
-      is.na(st$division) | tolower(st$division) == "fbs"
+    has_division <- "division" %in% names(st)
+    seedable <- if (has_division) {
+      division <- tolower(trimws(as.character(st$division)))
+      is.na(division) | division == "fbs"
     } else {
       rep(TRUE, nrow(st))
     }
     if (playoff_seeds > sum(seedable)) {
-      cli::cli_abort(
-        "{.arg playoff_seeds} ({playoff_seeds}) exceeds the number of seed-eligible teams ({sum(seedable)})."
-      )
+      cli::cli_abort(c(
+        "{.arg playoff_seeds} ({playoff_seeds}) exceeds the number of seed-eligible teams ({sum(seedable)}).",
+        "i" = if (has_division) "Only teams whose {.field division} is {.val FBS} (any case) or {.code NA} can be seeded."
+      ))
     }
     rank_vec <- if (is.null(rankings)) {
       rep(NA_real_, nrow(st))

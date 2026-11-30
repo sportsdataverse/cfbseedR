@@ -240,3 +240,28 @@ test_that("without a division column the FCS team is seeded as before", {
   expect_false("division" %in% names(st))
   expect_equal(st$seed[st$team == "F1"], 2L)
 })
+
+test_that("division labels are matched ignoring case and surrounding spaces", {
+  teams <- fcs_toy_teams()
+  teams$division <- ifelse(teams$division == "FBS", " fbs ", "FCS")
+  st <- cfb_standings(fcs_toy_games(), teams, playoff_seeds = 4,
+                      verbosity = "NONE")
+  expect_equal(sum(!is.na(st$seed)), 4L)
+  expect_true(is.na(st$seed[st$team == "F1"]))
+})
+
+test_that("too many playoff_seeds names the seed-eligible count and why", {
+  teams <- fcs_toy_teams()
+  n_fbs <- sum(teams$division == "FBS")
+  expect_error(
+    cfb_standings(fcs_toy_games(), teams, playoff_seeds = n_fbs + 1L,
+                  verbosity = "NONE"),
+    paste0("seed-eligible teams (", n_fbs, ")"),
+    fixed = TRUE
+  )
+  expect_error(
+    cfb_standings(fcs_toy_games(), teams, playoff_seeds = n_fbs + 1L,
+                  verbosity = "NONE"),
+    "division"
+  )
+})

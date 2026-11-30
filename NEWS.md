@@ -4,7 +4,7 @@
 
 * CFP seeding is now restricted to FBS teams when `teams` has the optional
   `division` column. A team whose `division` is anything other than `"FBS"`
-  (compared without regard to case, so cfbfastR's `classification` values
+  (compared without regard to case or surrounding spaces, so cfbfastR's `classification` values
   `"fcs"`, `"ii"` and `"iii"` all count) is never seeded by
   `cfb_standings(playoff_seeds = )`, `cfb_playoff_seeds()` or
   `cfb_simulations()`, with or without `rankings`. Before, the fallback

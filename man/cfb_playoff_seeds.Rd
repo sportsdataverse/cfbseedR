@@ -17,7 +17,7 @@ cfb_playoff_seeds(
 \code{sov}, \code{sos}, \code{pd}, and a \code{sim} or \code{season} id column). An optional
 \code{division} column - which \code{\link[=cfb_standings]{cfb_standings()}} carries over from its
 \code{teams} input - restricts seeding to FBS teams: a row whose \code{division}
-is anything other than \code{"FBS"} (compared without regard to case, so
+is anything other than \code{"FBS"} (compared without regard to case or surrounding spaces, so
 \code{"FCS"}, \code{"fcs"}, \code{"II"} all count) is never seeded, neither as an
 automatic qualifier nor at large, whatever its rank or record. \code{NA}
 counts as unknown and stays eligible; without the column every row is
