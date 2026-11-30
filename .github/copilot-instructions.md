@@ -31,6 +31,9 @@ prefix; the two helpers mirror their nflseedR namesakes.
   P4 champions regardless of ranking + best Group-of-6 team + Notre Dame
   top-12 clause; `"2025"` = 5 highest-ranked conference champions
   guaranteed; seeds strictly in ranking order (no champion bump).
+- A `REG` game between two conference members is a conference game unless
+  its `conf_game` (the schedule's `conference_game` flag) is explicitly
+  `FALSE`; `NA` or a missing column keeps the both-members rule.
 - Conference tiebreakers are season-scoped epochs (ACC 2026, MAC/CUSA 2025,
   Pac-12 2026 with its own two-team list); every elimination restarts the
   cascade at rung 1.

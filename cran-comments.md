@@ -20,10 +20,10 @@ NEWS.md.
   registered from 2026 (separate two-team and multiple-team lists), and
   conference names spelled in full (e.g. "Sun Belt Conference") now get
   their conference's procedure instead of the generic cascade.
-* `cfb_standings(playoff_seeds = )` now passes a new `autobid` argument to
-  `cfb_playoff_seeds()`; left `NULL`, the CFP rule follows the season, so
-  pre-2026 seasons are seeded under the 2025 rule. Before, every season was
-  seeded under the 2026 rule.
+* `cfb_standings()` gains an `autobid` argument that it passes to
+  `cfb_playoff_seeds()` when `playoff_seeds` is set; left `NULL`, the CFP
+  rule follows the season, so pre-2026 seasons are seeded under the 2025
+  rule. Before, every season was seeded under the 2026 rule.
 * The default simulation generator uses college football home-field and
   margin-noise constants fitted on FBS results (2014-2025) instead of the
   NFL values inherited from nflseedR: home field goes from 20 to 59.4 ELO

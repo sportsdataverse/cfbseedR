@@ -84,6 +84,12 @@ Internal engine helpers live in `R/standings_utils.R` (mirrors nflseedR's
   or below it; no count -> top bucket; a team missing from `ratings` rates 0;
   an `NA` rating aborts. ELO stays the default; the documented advice is a
   points rating for late-season / postseason sims.
+- **Schedule `conf_game` flag:** a `REG` game between two members of one
+  conference counts as a conference game unless its `conf_game` is
+  explicitly `FALSE` (carried from the schedule's `conference_game` by
+  `cfb_games_from_schedule()`); then it stays out of the conference record
+  and every conference-game tiebreaker but still counts in the overall
+  record. `NA` or a missing column keeps the both-members rule.
 - **Division opt-in:** a `conf_division` column on `teams` is the opt-in
   for division-format ranking (division champs take `conf_rank` 1-2);
   never gate it to a hardcoded conference list.
