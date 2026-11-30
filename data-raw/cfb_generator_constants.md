@@ -20,7 +20,7 @@ comparison against the default ELO generator. Script:
 - Each test season is scored with coefficients fitted on the other seasons
   (leave one season out). ELO is the shipped `cfbseedR_compute_results()`
   formula on CFBD pregame ELO, whose constants were fitted on all of these
-  seasons, which favours it slightly. Home edge fixed at 2.376 points for
+  seasons, which favors it slightly. Home edge fixed at 2.376 points for
   every generator. 95% intervals: paired differences against ELO,
   bootstrapped over (season, week) clusters.
 

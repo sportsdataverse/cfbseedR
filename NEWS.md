@@ -94,7 +94,7 @@
   out 2020 (script and output in `data-raw/cfb_elo_constants.R` and
   `data-raw/cfb_elo_constants.md`). They are the new arguments `home_field`
   and `margin_sd`, which `cfb_simulations()` passes through `...`;
-  `home_field = 20, margin_sd = 13` restores the old behaviour. Simulated
+  `home_field = 20, margin_sd = 13` restores the old behavior. Simulated
   results for a given seed change.
 
 * `cfb_standings(playoff_seeds = )` gains an `autobid` argument and passes
@@ -128,7 +128,7 @@
 
 ## Bug fixes
 
-* The 2026 Notre Dame clause in `cfb_playoff_seeds()` now also recognises
+* The 2026 Notre Dame clause in `cfb_playoff_seeds()` now also recognizes
   Notre Dame by its ESPN team id `"87"`, so a teams table keyed by id no
   longer loses it silently. sdv-py already matched both.
 

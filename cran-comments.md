@@ -78,8 +78,10 @@ NEWS.md.
 ## Test environments
 
 All runs below are on commit b85f7880 unless noted. Later commits change
-only build-ignored files (this file and contributor docs), so the built
-tarball is the same.
+build-ignored files (this file and contributor docs) and the
+spelling of three words in NEWS.md and one help page (British to American
+English). No code, example or test changed, so the results still hold;
+the local check and R-hub are re-run on the final commit at submission.
 
 * local Windows 10, R 4.6.0 (ucrt): `devtools::check(cran = TRUE)`,
   0 errors, 0 warnings, 0 notes (2026-11-26, on 47d85e7d, whose tree is
