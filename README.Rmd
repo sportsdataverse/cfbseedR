@@ -270,7 +270,7 @@ See the full ecosystem at [sportsdataverse.org](https://sportsdataverse.org/).
 
 ## **Cheat sheet**
 
-A printable one-page reference for **`cfbseedR`**, shared with **`sdvplotR`** and **`cfb4th`**.
+A printable two-page reference for **`cfbseedR`**, shared with **`sdvplotR`** and **`cfb4th`**.
 
 📄 **[Download the sdvplotR / cfb4th / cfbseedR cheat sheet (PDF)](https://sportsdataverse.org/cheatsheets/sdvplotR-cfb4th-cfbseedR.pdf)**
 
