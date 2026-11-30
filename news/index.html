@@ -89,6 +89,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="cfbseedr-development-version">cfbseedR (development version)<a class="anchor" aria-label="anchor" href="#cfbseedr-development-version"></a></h2>
+<div class="section level3">
+<h3 id="changes-that-alter-computed-results-development-version">Changes that alter computed results<a class="anchor" aria-label="anchor" href="#changes-that-alter-computed-results-development-version"></a></h3>
+<ul><li>CFP seeding is now restricted to FBS teams when <code>teams</code> has the optional <code>division</code> column. A team whose <code>division</code> is anything other than <code>"FBS"</code> (compared without regard to case or surrounding spaces, so cfbfastR’s <code>classification</code> values <code>"fcs"</code>, <code>"ii"</code> and <code>"iii"</code> all count) is never seeded by <code>cfb_standings(playoff_seeds = )</code>, <code><a href="../reference/cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code> or <code><a href="../reference/cfb_simulations.html">cfb_simulations()</a></code>, with or without <code>rankings</code>. Before, the fallback order without <code>rankings</code> (win pct, SOV, SOS, point differential) seeded an FCS team that had won its only game against an FBS opponent at win pct 1.000 - a <code>teams</code> table from <code>cfbfastR::cfbd_team_info(only_fbs = FALSE)</code>, which a simulation needs whenever an unplayed game involves an FCS team, put such teams in the 2026 CFP field. The <code>division</code> column is now carried onto the standings rows, which is how <code><a href="../reference/cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code> (whose signature is unchanged) sees it. Without a <code>division</code> column nothing changes: divisions are never guessed. An <code>NA</code> division counts as unknown and stays eligible.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="cfbseedr-030">cfbseedR 0.3.0<a class="anchor" aria-label="anchor" href="#cfbseedr-030"></a></h2>

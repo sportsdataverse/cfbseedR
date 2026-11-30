@@ -145,9 +145,17 @@ computed seeds.</p></dd>
 <dd><p>A data frame with columns <code>team</code> and <code>conference</code>. Teams with
 conference <code>"FBS Independents"</code> or <code>NA</code> are treated as independents:
 they appear in overall standings but receive no conference rank. An
-optional <code>division</code> column (e.g. <code>"FBS"</code>/<code>"FCS"</code>) feeds the Big 12
-<code>total_wins</code> FCS cap; absent -&gt; that cap degrades to uncapped win
-totals (noted, see <code>tiebreak_notes</code> below). An optional <code>conf_division</code>
+optional <code>division</code> column (e.g. <code>"FBS"</code>/<code>"FCS"</code>, matched without
+regard to case, so cfbfastR's <code>classification</code> values <code>"fbs"</code>/<code>"fcs"</code>/
+<code>"ii"</code>/<code>"iii"</code> work as they are) does two things: it feeds the Big 12
+<code>total_wins</code> FCS cap, and it keeps every team whose division is not FBS
+out of CFP seeding (see <code><a href="cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code>) - with or without
+<code>rankings</code>, so an FCS team that won its only game against an FBS
+opponent (win pct 1.000) is never seeded. An <code>NA</code> division counts as
+unknown and is not excluded. Absent -&gt; the FCS cap degrades to uncapped
+win totals (noted, see <code>tiebreak_notes</code> below) and seeding considers
+every listed team, as before; divisions are never guessed. The column
+is carried onto the standings rows. An optional <code>conf_division</code>
 column (e.g. <code>"East"</code>/<code>"West"</code>) turns on division-format ranking for a
 conference: each division is ranked separately (with that conference's
 registered procedure) and the division champions take <code>conf_rank</code> 1-2.

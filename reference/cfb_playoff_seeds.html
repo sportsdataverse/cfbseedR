@@ -12,7 +12,9 @@ guaranteed inclusion (the 2024-2025 rule).
 
 
 Under both policies seeds are assigned strictly in ranking order
-(champions are not bumped up; straight seeding, 2025+)."><meta property="og:description" content="Implements 12-team CFP straight seeding with a season-keyed
+(champions are not bumped up; straight seeding, 2025+). Only FBS teams
+are seeded when standings carries a division column (see the
+standings argument)."><meta property="og:description" content="Implements 12-team CFP straight seeding with a season-keyed
 automatic-qualifier policy:
 autobid = &quot;2026&quot; (default, current rule): the ACC, Big 12, Big Ten
 and SEC champions are in regardless of ranking; the highest-ranked
@@ -25,7 +27,9 @@ guaranteed inclusion (the 2024-2025 rule).
 
 
 Under both policies seeds are assigned strictly in ranking order
-(champions are not bumped up; straight seeding, 2025+)."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/cfbseedR/main/man/figures/logo.png"><meta property="og:image:alt" content="cfbseedR social preview card"><meta name="twitter:card" content="summary"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@cfbfastR"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-NvKmrEtkU9sJ5gm2Xvgye.js"></script><script>
+(champions are not bumped up; straight seeding, 2025+). Only FBS teams
+are seeded when standings carries a division column (see the
+standings argument)."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/cfbseedR/main/man/figures/logo.png"><meta property="og:image:alt" content="cfbseedR social preview card"><meta name="twitter:card" content="summary"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@cfbfastR"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-NvKmrEtkU9sJ5gm2Xvgye.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script></head><body>
@@ -125,7 +129,9 @@ table) is in if ranked inside the top <code>playoff_seeds</code>.</p></li>
 <li><p><code>autobid = "2025"</code>: the 5 highest-ranked conference champions are
 guaranteed inclusion (the 2024-2025 rule).</p></li>
 </ul><p>Under both policies seeds are assigned strictly in ranking order
-(champions are not bumped up; straight seeding, 2025+).</p>
+(champions are not bumped up; straight seeding, 2025+). Only FBS teams
+are seeded when <code>standings</code> carries a <code>division</code> column (see the
+<code>standings</code> argument).</p>
     </div>
 
     <div class="section level2">
@@ -145,7 +151,14 @@ guaranteed inclusion (the 2024-2025 rule).</p></li>
 <dl><dt id="arg-standings">standings<a class="anchor" aria-label="anchor" href="#arg-standings"></a></dt>
 <dd><p>A standings table as returned by <code><a href="cfb_standings.html">cfb_standings()</a></code>
 (requires at least <code>team</code>, <code>conference</code>, <code>conf_champ</code>, <code>win_pct</code>,
-<code>sov</code>, <code>sos</code>, <code>pd</code>, and a <code>sim</code> or <code>season</code> id column).</p></dd>
+<code>sov</code>, <code>sos</code>, <code>pd</code>, and a <code>sim</code> or <code>season</code> id column). An optional
+<code>division</code> column - which <code><a href="cfb_standings.html">cfb_standings()</a></code> carries over from its
+<code>teams</code> input - restricts seeding to FBS teams: a row whose <code>division</code>
+is anything other than <code>"FBS"</code> (compared without regard to case or surrounding spaces, so
+<code>"FCS"</code>, <code>"fcs"</code>, <code>"II"</code> all count) is never seeded, neither as an
+automatic qualifier nor at large, whatever its rank or record. <code>NA</code>
+counts as unknown and stays eligible; without the column every row is
+eligible.</p></dd>
 
 
 <dt id="arg-rankings">rankings<a class="anchor" aria-label="anchor" href="#arg-rankings"></a></dt>
@@ -169,7 +182,7 @@ schedule, point differential, and team name.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The <code>standings</code> input (all its columns unchanged; see
-<code><a href="cfb_standings.html">cfb_standings()</a></code> for the column table) with one column added:</p><table class="table table"><tr><td>Column</td><td>Type</td><td>Description</td></tr><tr><td><code>seed</code></td><td>integer</td><td>CFP seed in straight-seeding order; <code>NA</code> for teams outside the playoff field.</td></tr></table></div>
+<code><a href="cfb_standings.html">cfb_standings()</a></code> for the column table) with one column added:</p><table class="table table"><tr><td>Column</td><td>Type</td><td>Description</td></tr><tr><td><code>seed</code></td><td>integer</td><td>CFP seed in straight-seeding order; <code>NA</code> for teams outside the playoff field and for every non-FBS <code>division</code> row.</td></tr></table></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Under <code>autobid = "2025"</code>, if there are fewer than 5 conference champions
