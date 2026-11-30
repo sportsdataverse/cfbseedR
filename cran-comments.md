@@ -77,17 +77,26 @@ NEWS.md.
 
 ## Test environments
 
-R-hub ran on 35ccc954, so it covers the final package files. The local
-check and the GitHub Actions run are on b85f7880. The two commits after
-it, up to 35ccc954, change build-ignored files (this file, contributor
-docs, data-raw notes and the pkgdown config) and, in the package itself,
-only spelling (British to American English): two words in NEWS.md, one in
-the `cfbseedR_compute_results()` help page and one in an R code comment.
-No code, example or test changed.
+R-hub ran on 35ccc954 and the final local check on e460556d, so both cover
+the final package files. The GitHub Actions run is on b85f7880. The two
+commits after it, up to 35ccc954, change build-ignored files (this file,
+contributor docs, data-raw notes and the pkgdown config) and, in the
+package itself, only spelling (British to American English): two words in
+NEWS.md, one in the `cfbseedR_compute_results()` help page and one in an R
+code comment. No code, example or test changed.
 
-* local Windows 10, R 4.6.0 (ucrt): `devtools::check(cran = TRUE)`,
-  0 errors, 0 warnings, 0 notes (2026-11-26, on 47d85e7d, whose tree is
-  identical to b85f7880)
+* local Windows 10, R 4.6.0 (ucrt), 2026-11-30: `R CMD check --as-cran
+  --run-donttest --timings` on the uploaded tarball (built from a clean
+  `git archive` of e460556d, whose package files are those of the
+  uploaded commit), with an empty user `.Renviron` and NOT_CRAN unset:
+  `Status: OK`. The PDF and HTML manuals build; the slowest example is
+  `cfb_simulations()` at 2.9 seconds elapsed. Tests: 0 failures, 0 skips,
+  374 passes. They report 2 warnings, "package 'future' / 'purrr' was
+  built under R version 4.6.1", raised when the first `cfb_simulations()`
+  call loads them: that machine's library is shared with R 4.6.1, so they
+  are not raised by the package. An earlier local
+  `devtools::check(cran = TRUE)` on 47d85e7d (tree identical to
+  b85f7880, 2026-11-26) gave 0 errors, 0 warnings, 0 notes.
 * GitHub Actions (R-CMD-check workflow, run 46070975553, 2026-11-27, on
   b85f7880): macos-latest (release), windows-latest (release),
   ubuntu-latest (release, devel)
@@ -96,9 +105,6 @@ No code, example or test changed.
   notes, testthat WARN 0 on each.
 * win-builder not used (unreachable since 2026-11-24); Windows is covered
   by R-hub windows (R-devel) and GitHub Actions windows-latest (release).
-
-Local `R CMD check --as-cran` (R 4.6.0) will be re-run on the final commit
-at submission.
 
 ## R CMD check results
 
