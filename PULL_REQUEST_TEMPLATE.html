@@ -133,7 +133,7 @@ Help future contributors understand the full picture:
 <ul class="task-list"><li><label><input type="checkbox">Code follows tidyverse style (<code>snake_case</code>, 2-space indent, native pipe <code>|&gt;</code>)</label></li>
 <li><label><input type="checkbox">User-facing messages use <code><a href="https://cli.r-lib.org/reference/cli_abort.html" class="external-link">cli::cli_abort()</a></code> / <code><a href="https://cli.r-lib.org/reference/cli_abort.html" class="external-link">cli::cli_inform()</a></code> (not <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code> / <code><a href="https://rdrr.io/r/base/message.html" class="external-link">message()</a></code>)</label></li>
 <li><label><input type="checkbox"><code>devtools::document()</code> has been run (no hand-edits to <code>man/</code> or <code>NAMESPACE</code>)</label></li>
-<li><label><input type="checkbox">New / changed functions have roxygen with <code>@export</code>, <code>@return</code> column table, and a runnable example (<code>\donttest{}</code> for simulations)</label></li>
+<li><label><input type="checkbox">New / changed functions have roxygen with <code>@export</code>, <code>@return</code> column table, and a runnable offline example that runs in the plain check (<code>@examplesIf</code> when it needs a Suggests package; <code>\donttest{}</code> only for slow or networked ones)</label></li>
 <li><label><input type="checkbox">Tests added / updated in <code>tests/testthat/</code> (offline, toy-fixture based)</label></li>
 <li><label><input type="checkbox"><code>devtools::check()</code> passes with 0 errors / 0 warnings</label></li>
 <li><label><input type="checkbox"><code>NEWS.md</code> updated (if user-facing)</label></li>
