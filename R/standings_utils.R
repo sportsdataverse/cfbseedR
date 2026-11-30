@@ -119,7 +119,7 @@ simulations_validate_coverage <- function(games, teams,
       c(
         "Every team in a game still to be simulated must appear in
          {.arg teams}.",
-        # Pluralise only where a quantity is in scope in the SAME bullet; cli
+        # Pluralize only where a quantity is in scope in the SAME bullet; cli
         # errors on a bare `{?a/b}` with nothing to count.
         x = "Missing {length(unlisted)} team{?s}: {.val {unlisted}}.",
         i = "Simulating a game needs a rating for BOTH sides, so an unlisted

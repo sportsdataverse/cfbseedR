@@ -212,7 +212,7 @@ reference:
   contents:
   - cfb_games_from_schedule
 - title: Presentation
-  desc: Summarise and format simulation output.
+  desc: Summarize and format simulation output.
   contents:
   - summary.cfbseedR_simulation
   - fmt_pct_special

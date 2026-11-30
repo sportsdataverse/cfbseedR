@@ -25,7 +25,7 @@ palette <- list(
   bg_id        = "#0f172a",  # Midnight slate
   border_id    = "#ffb703",  # Crisp gold
   text_id      = "#FFFFFF",  # Pure white
-  bracket_line = "#475569",  # Clean slate grey for the bracket lines
+  bracket_line = "#475569",  # Clean slate gray for the bracket lines
   seed_node    = "#90e0ef",  # Electric blue for initial team slots
   champ_node   = "#ffb703"   # Gold for the crowning center node
 )
