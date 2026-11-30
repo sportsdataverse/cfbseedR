@@ -79,10 +79,10 @@ standings_validate_teams <- function(teams, call = rlang::caller_env()) {
 # side's rating up by name: an unlisted team yields an NA rating, `rnorm(n, NA,
 # 13)` returns NA, and the NA propagates through every remaining week. The
 # failure is silent or, worse, surfaces much later as an unrelated complaint
-# (`playoff_seeds exceeds the number of teams`) once the empty standings reach
-# seeding. So the requirement is only that both sides of an UNPLAYED game are
-# known - a played game against an unlisted opponent stays as valid here as it
-# is in `cfb_standings()`.
+# (`playoff_seeds exceeds the number of seed-eligible teams`) once the empty
+# standings reach seeding. So the requirement is only that both sides of an
+# UNPLAYED game are known - a played game against an unlisted opponent stays
+# as valid here as it is in `cfb_standings()`.
 simulations_validate_coverage <- function(games, teams,
                                           call = rlang::caller_env()) {
   pending <- games[is.na(games$result), , drop = FALSE]
@@ -194,10 +194,17 @@ standings_double_games <- function(games, teams) {
 # `standings_validate_teams()`) from getting their own standings row while
 # their games still count for everyone else, matching sdv-py's
 # `_standings_base` cross-join base.
+#
+# An optional `teams$division` rides along on every standings row: it is how
+# `cfb_playoff_seeds()` - which sees standings, never `teams` - keeps
+# non-FBS teams out of the CFP field. No `division` column -> none is added.
 standings_init <- function(dg, teams) {
   sims <- dplyr::distinct(dg, .data$sim)
   base <- tidyr::expand_grid(sims, team = teams$team) |>
-    dplyr::left_join(dplyr::select(teams, "team", "conference"), by = "team")
+    dplyr::left_join(
+      dplyr::select(teams, "team", "conference", dplyr::any_of("division")),
+      by = "team"
+    )
 
   overall <- dg |>
     dplyr::summarise(

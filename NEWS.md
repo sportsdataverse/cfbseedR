@@ -1,5 +1,23 @@
 # cfbseedR (development version)
 
+## Changes that alter computed results
+
+* CFP seeding is now restricted to FBS teams when `teams` has the optional
+  `division` column. A team whose `division` is anything other than `"FBS"`
+  (compared without regard to case, so cfbfastR's `classification` values
+  `"fcs"`, `"ii"` and `"iii"` all count) is never seeded by
+  `cfb_standings(playoff_seeds = )`, `cfb_playoff_seeds()` or
+  `cfb_simulations()`, with or without `rankings`. Before, the fallback
+  order without `rankings` (win pct, SOV, SOS, point differential) seeded
+  an FCS team that had won its only game against an FBS opponent at win
+  pct 1.000 - a `teams` table from `cfbfastR::cfbd_team_info(only_fbs =
+  FALSE)`, which a simulation needs whenever an unplayed game involves an
+  FCS team, put such teams in the 2026 CFP field. The `division` column is
+  now carried onto the standings rows, which is how `cfb_playoff_seeds()`
+  (whose signature is unchanged) sees it. Without a `division` column
+  nothing changes: divisions are never guessed. An `NA` division counts as
+  unknown and stays eligible.
+
 # cfbseedR 0.3.0
 
 ## New features

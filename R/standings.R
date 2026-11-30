@@ -36,9 +36,17 @@
 #' @param teams A data frame with columns `team` and `conference`. Teams with
 #'   conference `"FBS Independents"` or `NA` are treated as independents:
 #'   they appear in overall standings but receive no conference rank. An
-#'   optional `division` column (e.g. `"FBS"`/`"FCS"`) feeds the Big 12
-#'   `total_wins` FCS cap; absent -> that cap degrades to uncapped win
-#'   totals (noted, see `tiebreak_notes` below). An optional `conf_division`
+#'   optional `division` column (e.g. `"FBS"`/`"FCS"`, matched without
+#'   regard to case, so cfbfastR's `classification` values `"fbs"`/`"fcs"`/
+#'   `"ii"`/`"iii"` work as they are) does two things: it feeds the Big 12
+#'   `total_wins` FCS cap, and it keeps every team whose division is not FBS
+#'   out of CFP seeding (see [cfb_playoff_seeds()]) - with or without
+#'   `rankings`, so an FCS team that won its only game against an FBS
+#'   opponent (win pct 1.000) is never seeded. An `NA` division counts as
+#'   unknown and is not excluded. Absent -> the FCS cap degrades to uncapped
+#'   win totals (noted, see `tiebreak_notes` below) and seeding considers
+#'   every listed team, as before; divisions are never guessed. The column
+#'   is carried onto the standings rows. An optional `conf_division`
 #'   column (e.g. `"East"`/`"West"`) turns on division-format ranking for a
 #'   conference: each division is ranked separately (with that conference's
 #'   registered procedure) and the division champions take `conf_rank` 1-2.
@@ -184,6 +192,7 @@
 #' | `sim` / `season` | integer | Season or simulation ID (name follows the input). |
 #' | `team` | character | Team name. |
 #' | `conference` | character | Conference name (`"FBS Independents"` / `NA` = independent). |
+#' | `division` | character | Only when `teams` has a `division` column: the team's division as given there (non-FBS teams are never seeded). |
 #' | `games` | integer | Games played (`REG` + `CONF_CHAMP`). |
 #' | `wins` | integer | True win count (ties not counted). |
 #' | `losses` | integer | True loss count. |
@@ -200,7 +209,7 @@
 #' | `sos` | numeric | Strength of schedule, conference-REG-scoped: all conference opponents' conference wins divided by their conference games. Independents: `0.0`. |
 #' | `conf_rank` | integer | Rank within the conference via the tiebreaker cascade (`NA` for independents). |
 #' | `conf_champ` | logical | Conference champion flag (decided by the `CONF_CHAMP` game). |
-#' | `seed` | integer | CFP seed, only when `playoff_seeds` is not `NULL` (`NA` outside the field). |
+#' | `seed` | integer | CFP seed, only when `playoff_seeds` is not `NULL` (`NA` outside the field, and always `NA` for a non-FBS `division`). |
 #'
 #' @examples
 #' games <- cfb_games_example
@@ -333,11 +342,20 @@ cfb_standings <- function(games,
 #'   guaranteed inclusion (the 2024-2025 rule).
 #'
 #' Under both policies seeds are assigned strictly in ranking order
-#' (champions are not bumped up; straight seeding, 2025+).
+#' (champions are not bumped up; straight seeding, 2025+). Only FBS teams
+#' are seeded when `standings` carries a `division` column (see the
+#' `standings` argument).
 #'
 #' @param standings A standings table as returned by [cfb_standings()]
 #'   (requires at least `team`, `conference`, `conf_champ`, `win_pct`,
-#'   `sov`, `sos`, `pd`, and a `sim` or `season` id column).
+#'   `sov`, `sos`, `pd`, and a `sim` or `season` id column). An optional
+#'   `division` column - which [cfb_standings()] carries over from its
+#'   `teams` input - restricts seeding to FBS teams: a row whose `division`
+#'   is anything other than `"FBS"` (compared without regard to case, so
+#'   `"FCS"`, `"fcs"`, `"II"` all count) is never seeded, neither as an
+#'   automatic qualifier nor at large, whatever its rank or record. `NA`
+#'   counts as unknown and stays eligible; without the column every row is
+#'   eligible.
 #' @param rankings Optional data frame with columns `team` and `rank`
 #'   (1 = best), e.g. the CFP committee rankings. Teams missing from
 #'   `rankings` are treated as unranked and ordered behind all ranked teams.
@@ -361,7 +379,7 @@ cfb_standings <- function(games,
 #'
 #' | Column | Type | Description |
 #' |---|---|---|
-#' | `seed` | integer | CFP seed in straight-seeding order; `NA` for teams outside the playoff field. |
+#' | `seed` | integer | CFP seed in straight-seeding order; `NA` for teams outside the playoff field and for every non-FBS `division` row. |
 #'
 #' @examples
 #' games <- cfb_games_example
@@ -394,9 +412,18 @@ cfb_playoff_seeds <- function(standings, rankings = NULL, playoff_seeds = 12L,
   playoff_seeds <- as.integer(playoff_seeds)
 
   seed_one_sim <- function(st) {
-    if (playoff_seeds > nrow(st)) {
+    # Only FBS teams can make the CFP. A `division` column (carried over from
+    # `teams` by cfb_standings()) other than "FBS" (any case) takes the team
+    # out of seeding entirely - ranked or not, champion or not. A missing
+    # value is unknown, not non-FBS, and no column means no filter at all.
+    seedable <- if ("division" %in% names(st)) {
+      is.na(st$division) | tolower(st$division) == "fbs"
+    } else {
+      rep(TRUE, nrow(st))
+    }
+    if (playoff_seeds > sum(seedable)) {
       cli::cli_abort(
-        "{.arg playoff_seeds} ({playoff_seeds}) exceeds the number of teams ({nrow(st)})."
+        "{.arg playoff_seeds} ({playoff_seeds}) exceeds the number of seed-eligible teams ({sum(seedable)})."
       )
     }
     rank_vec <- if (is.null(rankings)) {
@@ -410,7 +437,10 @@ cfb_playoff_seeds <- function(standings, rankings = NULL, playoff_seeds = 12L,
       dplyr::coalesce(as.numeric(rank_vec), Inf),
       -st$win_pct, -st$sov, -st$sos, -st$pd, st$team
     )
-    teams_ordered <- st$team[ord]
+    # Non-FBS teams leave the order here, so they can be neither an automatic
+    # qualifier (e.g. an FCS conference champion under the 2025 rule) nor an
+    # at-large pick.
+    teams_ordered <- st$team[ord[seedable[ord]]]
     champs <- st$team[st$conf_champ == TRUE]
     if (autobid == "2025") {
       # 2024-2025 rule: the 5 highest-ranked conference champions.

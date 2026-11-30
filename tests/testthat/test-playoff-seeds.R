@@ -169,3 +169,74 @@ test_that("the Notre Dame clause also matches its ESPN id in an id-keyed table",
   expect_true(is.na(seeds_for("87")[["C"]]))
   expect_equal(seeds_for("87")[["ND"]], 3L)
 })
+
+# The bundled toy season plus an FCS team, F1, whose only game is a win over
+# the FBS team A4. Built from `cfb_games_example` / `cfb_teams_example` so it
+# needs no network. With `division = TRUE` the teams table carries the
+# optional `division` column (`"FBS"` for the nine toy teams, `"FCS"` for F1).
+fcs_toy_games <- function() {
+  games <- as.data.frame(cfb_games_example)
+  rbind(games, data.frame(
+    sim = games$sim[1], week = 6L, game_type = "REG",
+    home_team = "A4", away_team = "F1", result = -10L, neutral = 0L
+  ))
+}
+fcs_toy_teams <- function(division = TRUE) {
+  teams <- rbind(
+    as.data.frame(cfb_teams_example),
+    data.frame(team = "F1", conference = "Big Sky")
+  )
+  if (division) teams$division <- ifelse(teams$team == "F1", "FCS", "FBS")
+  teams
+}
+
+test_that("an unbeaten one-game FCS team is never CFP-seeded", {
+  games <- fcs_toy_games()
+  teams <- fcs_toy_teams()
+  seeds_of <- function(st) setNames(st$seed, st$team)
+
+  # Without rankings: F1's 1.000 win pct (1-0) would put it second in the
+  # fallback order, ahead of I1 on point differential.
+  for (rule in c("2026", "2025")) {
+    st <- cfb_standings(games, teams, playoff_seeds = 4, autobid = rule,
+                        verbosity = "NONE")
+    seeds <- seeds_of(st)
+    expect_true(is.na(seeds[["F1"]]), info = rule)
+    expect_setequal(names(seeds)[!is.na(seeds)], c("B1", "I1", "A3", "A1"))
+    # cfb_playoff_seeds() called directly on those standings agrees.
+    expect_identical(
+      seeds_of(cfb_playoff_seeds(st, playoff_seeds = 4, autobid = rule)),
+      seeds
+    )
+  }
+
+  # With rankings, even ranked first.
+  rankings <- data.frame(team = c("F1", "B1", "I1", "A3", "A1"), rank = 1:5)
+  st <- cfb_standings(games, teams, playoff_seeds = 4, rankings = rankings,
+                      verbosity = "NONE")
+  seeds <- seeds_of(st)
+  expect_true(is.na(seeds[["F1"]]))
+  expect_equal(unname(seeds[c("B1", "I1", "A3", "A1")]), 1:4)
+})
+
+test_that("any non-FBS division value is excluded; FBS case and NA are not", {
+  st <- cfb_standings(fcs_toy_games(), fcs_toy_teams(), verbosity = "NONE")
+  seed_f1 <- function(div) {
+    st$division[st$team == "F1"] <- div
+    st$division[st$team != "F1"] <- "fbs"
+    seeded <- cfb_playoff_seeds(st, playoff_seeds = 4)
+    seeded$seed[seeded$team == "F1"]
+  }
+  expect_true(is.na(seed_f1("ii")))
+  expect_true(is.na(seed_f1("III")))
+  expect_false(is.na(seed_f1("FBS")))
+  # A missing division is unknown, not non-FBS: no guess is made.
+  expect_false(is.na(seed_f1(NA)))
+})
+
+test_that("without a division column the FCS team is seeded as before", {
+  st <- cfb_standings(fcs_toy_games(), fcs_toy_teams(division = FALSE),
+                      playoff_seeds = 4, verbosity = "NONE")
+  expect_false("division" %in% names(st))
+  expect_equal(st$seed[st$team == "F1"], 2L)
+})
