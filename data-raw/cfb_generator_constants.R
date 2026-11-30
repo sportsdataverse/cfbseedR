@@ -21,7 +21,7 @@
 # built from the FBS-vs-FBS games played BEFORE week w only (postseason games
 # all use the ratings through the end of the regular season):
 #   points   least-squares margin rating: margin = hfa * home + r_home - r_away,
-#            ridge penalty `lambda_pts` (in games) toward 0, centred.
+#            ridge penalty `lambda_pts` (in games) toward 0, centered.
 #   raw_epa  offensive EPA/play minus defensive EPA/play allowed, pass and
 #            rush plays, kneel-downs and garbage time dropped.
 #   adj_epa  the same plays, opponent adjusted: per team-game EPA/play =
@@ -46,7 +46,7 @@
 #            8+ games), and home_field shared across buckets.
 # Each test season is scored with coefficients fitted on the other seasons
 # (leave one season out), so no generator is scored in-sample. The ELO
-# constants were fitted on all of these seasons, which favours ELO slightly.
+# constants were fitted on all of these seasons, which favors ELO slightly.
 # Metrics: MAE of the margin; Brier score of the home win, P = pnorm(pred /
 # SD), the probability the simulator's normal draw implies. Intervals: paired
 # differences against ELO, bootstrapped over (season, week) clusters, which
