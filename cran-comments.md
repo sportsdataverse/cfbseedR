@@ -26,7 +26,9 @@ NEWS.md.
   seeded under the 2026 rule.
 * The default simulation generator uses college football home-field and
   margin-noise constants fitted on FBS results (2014-2025) instead of the
-  NFL values inherited from nflseedR. Both are now arguments.
+  NFL values inherited from nflseedR: home field goes from 20 to 59.4 ELO
+  points and the margin standard deviation from 13 to 16.7 points. Both are
+  now arguments; `home_field = 20, margin_sd = 13` restores 0.2.0.
 * The default generator re-decides a simulated postseason tie by one point
   instead of three, matching the Python implementation. It changes the
   margin and the following ELO update of those games, which in practice only
@@ -74,40 +76,31 @@ NEWS.md.
 
 ## Test environments
 
+All runs below are on commit b85f7880 (current main) unless noted.
+
 * local Windows 10, R 4.6.0 (ucrt): `devtools::check(cran = TRUE)`,
-  0 errors, 0 warnings, 0 notes (2026-11-26)
-* local Windows 10, R 4.6.1 (ucrt):
-  `R CMD check --as-cran --run-donttest` on the built tarball, with
-  `_R_CHECK_CRAN_INCOMING_REMOTE_=true` (2026-11-24; the NOTE below)
-* GitHub Actions (R-CMD-check workflow): macos-latest (release),
-  windows-latest (release), ubuntu-latest (devel, release, oldrel-1)
-* win-builder (devel and release): not yet run (win-builder unreachable
-  2026-11-24); to be run before submission
-* R-hub v2 (linux, windows, macos, macos-arm64 R-devel, nosuggests):
-  all OK, 2026-11-24
+  0 errors, 0 warnings, 0 notes (2026-11-26, on 47d85e7d, whose tree is
+  identical to b85f7880)
+* GitHub Actions (R-CMD-check workflow, run 46070975553, 2026-11-27):
+  macos-latest (release), windows-latest (release), ubuntu-latest
+  (release, devel)
+* R-hub v2 (run 45798344791, 2026-11-26): linux, windows, macos and
+  macos-arm64 (R-devel), and nosuggests; all OK
+* win-builder not used (unreachable since 2026-11-24).
+
+Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
+final commit at submission.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-The local check returned one NOTE:
-
-```
-* checking for non-standard things in the check directory ... NOTE
-Found the following files/directories:
-  ''NULL''
-```
-
-This is an empty directory that the local Windows TeX installation leaves
-in the check directory while building the PDF manual. The package does not
-create it; the GitHub Actions checks of 0.2.0 and of the 0.3.0 development
-version on main report no notes.
-
-Tests: 371 expectations passed, 0 failed, 0 skipped, in about 60 s.
+Tests: 374 expectations passed, 0 failed, 0 skipped (nosuggests: 370
+passed, 2 skipped), in under a minute.
 
 ## Reverse dependencies
 
-There are no reverse dependencies on CRAN.
+There are no reverse dependencies on CRAN (checked 2026-11-29).
 
 ## Comments
 
