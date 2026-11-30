@@ -84,6 +84,12 @@ Internal engine helpers live in `R/standings_utils.R` (mirrors nflseedR's
   or below it; no count -> top bucket; a team missing from `ratings` rates 0;
   an `NA` rating aborts. ELO stays the default; the documented advice is a
   points rating for late-season / postseason sims.
+- **Schedule `conf_game` flag:** a `REG` game between two members of one
+  conference counts as a conference game unless its `conf_game` is
+  explicitly `FALSE` (carried from the schedule's `conference_game` by
+  `cfb_games_from_schedule()`); then it stays out of the conference record
+  and every conference-game tiebreaker but still counts in the overall
+  record. `NA` or a missing column keeps the both-members rule.
 - **Division opt-in:** a `conf_division` column on `teams` is the opt-in
   for division-format ranking (division champs take `conf_rank` 1-2);
   never gate it to a hardcoded conference list.
@@ -112,8 +118,8 @@ one, flag the other.
   `%>%`), `.data` pronoun in dplyr verbs, `cli::cli_abort()` /
   `cli::cli_inform()` for messaging (never `stop()`/`message()`).
 - testthat edition 3; tests are offline against the bundled toy fixtures
-  (`inst/extdata/toy_games.csv` / `toy_teams.csv`). 287+ expectations
-  (66 tests, Nov 2026) must pass.
+  (`inst/extdata/toy_games.csv` / `toy_teams.csv`). 374 expectations
+  (81 tests, Nov 2026) must pass.
 - roxygen2 with markdown; `@return` blocks carry column tables; examples
   run in the plain check (offline, under 5 s each; `\donttest{}` only for
   slow or networked ones). Run `devtools::document()` — never

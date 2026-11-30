@@ -40,7 +40,7 @@ Help future contributors understand the full picture:
 - [ ] Code follows tidyverse style (`snake_case`, 2-space indent, native pipe `|>`)
 - [ ] User-facing messages use `cli::cli_abort()` / `cli::cli_inform()` (not `stop()` / `message()`)
 - [ ] `devtools::document()` has been run (no hand-edits to `man/` or `NAMESPACE`)
-- [ ] New / changed functions have roxygen with `@export`, `@return` column table, and a runnable example (`\donttest{}` for simulations)
+- [ ] New / changed functions have roxygen with `@export`, `@return` column table, and a runnable offline example that runs in the plain check (`@examplesIf` when it needs a Suggests package; `\donttest{}` only for slow or networked ones)
 - [ ] Tests added / updated in `tests/testthat/` (offline, toy-fixture based)
 - [ ] `devtools::check()` passes with 0 errors / 0 warnings
 - [ ] `NEWS.md` updated (if user-facing)

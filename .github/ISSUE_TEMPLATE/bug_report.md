@@ -18,6 +18,7 @@ standings/seeds, unexpected `NA`s, a tiebreaker resolving incorrectly, etc.).
 - [ ] `cfb_playoff_seeds()` — CFP seeding
 - [ ] `cfb_simulations()` — season simulation
 - [ ] `cfbseedR_compute_results()` — default ELO results generator
+- [ ] `cfbseedR_ratings_compute_results()` — fixed-ratings results generator
 - [ ] `simulations_verify_fct()` — custom generator verification
 - [ ] `cfb_games_from_schedule()` — schedule mapping
 - [ ] Other (please specify):
