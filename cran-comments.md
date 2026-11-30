@@ -28,7 +28,8 @@ NEWS.md.
   margin-noise constants fitted on FBS results (2014-2025) instead of the
   NFL values inherited from nflseedR: home field goes from 20 to 59.4 ELO
   points and the margin standard deviation from 13 to 16.7 points. Both are
-  now arguments; `home_field = 20, margin_sd = 13` restores 0.2.0.
+  now arguments; `home_field = 20, margin_sd = 13` restores the 0.2.0
+  values.
 * The default generator re-decides a simulated postseason tie by one point
   instead of three, matching the Python implementation. It changes the
   margin and the following ELO update of those games, which in practice only
@@ -76,7 +77,9 @@ NEWS.md.
 
 ## Test environments
 
-All runs below are on commit b85f7880 (current main) unless noted.
+All runs below are on commit b85f7880 unless noted. Later commits change
+only build-ignored files (this file and contributor docs), so the built
+tarball is the same.
 
 * local Windows 10, R 4.6.0 (ucrt): `devtools::check(cran = TRUE)`,
   0 errors, 0 warnings, 0 notes (2026-11-26, on 47d85e7d, whose tree is
@@ -86,7 +89,8 @@ All runs below are on commit b85f7880 (current main) unless noted.
   (release, devel)
 * R-hub v2 (run 45798344791, 2026-11-26): linux, windows, macos and
   macos-arm64 (R-devel), and nosuggests; all OK
-* win-builder not used (unreachable since 2026-11-24).
+* win-builder not used (unreachable since 2026-11-24); Windows is covered
+  by R-hub windows (R-devel) and GitHub Actions windows-latest (release).
 
 Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
 final commit at submission.
