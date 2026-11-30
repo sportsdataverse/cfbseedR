@@ -170,5 +170,5 @@ If you use the season-simulation methodology, please also cite
     mirror, whose `cfb_standings` shares this package's tiebreaker rulings
 
 A printable [cheat sheet
-(PDF)](https://sportsdataverse.org/cheatsheets/cfbplotR-cfb4th-cfbseedR.pdf)
-covers cfbplotR, cfb4th and cfbseedR together.
+(PDF)](https://sportsdataverse.org/cheatsheets/sdvplotR-cfb4th-cfbseedR.pdf)
+covers sdvplotR, cfb4th and cfbseedR together.
