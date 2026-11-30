@@ -112,8 +112,8 @@ one, flag the other.
   `%>%`), `.data` pronoun in dplyr verbs, `cli::cli_abort()` /
   `cli::cli_inform()` for messaging (never `stop()`/`message()`).
 - testthat edition 3; tests are offline against the bundled toy fixtures
-  (`inst/extdata/toy_games.csv` / `toy_teams.csv`). 287+ expectations
-  (66 tests, Nov 2026) must pass.
+  (`inst/extdata/toy_games.csv` / `toy_teams.csv`). 374 expectations
+  (81 tests, Nov 2026) must pass.
 - roxygen2 with markdown; `@return` blocks carry column tables; examples
   run in the plain check (offline, under 5 s each; `\donttest{}` only for
   slow or networked ones). Run `devtools::document()` — never
