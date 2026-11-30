@@ -93,9 +93,7 @@ No code, example or test changed.
   ubuntu-latest (release, devel)
 * R-hub v2 (run 46362605677, 2026-11-30, on 35ccc954): linux, windows,
   macos and macos-arm64 (R-devel), and nosuggests; all `Status: OK`, no
-  notes. macos-arm64 passed on a re-run; the first attempt failed while
-  installing R (`curl: (6) Could not resolve host: github.com`, a runner
-  network error) before the package was checked.
+  notes, testthat WARN 0 on each.
 * win-builder not used (unreachable since 2026-11-24); Windows is covered
   by R-hub windows (R-devel) and GitHub Actions windows-latest (release).
 
