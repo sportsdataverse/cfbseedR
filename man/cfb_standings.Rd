@@ -44,9 +44,17 @@ one conference counts.}
 \item{teams}{A data frame with columns \code{team} and \code{conference}. Teams with
 conference \code{"FBS Independents"} or \code{NA} are treated as independents:
 they appear in overall standings but receive no conference rank. An
-optional \code{division} column (e.g. \code{"FBS"}/\code{"FCS"}) feeds the Big 12
-\code{total_wins} FCS cap; absent -> that cap degrades to uncapped win
-totals (noted, see \code{tiebreak_notes} below). An optional \code{conf_division}
+optional \code{division} column (e.g. \code{"FBS"}/\code{"FCS"}, matched without
+regard to case, so cfbfastR's \code{classification} values \code{"fbs"}/\code{"fcs"}/
+\code{"ii"}/\code{"iii"} work as they are) does two things: it feeds the Big 12
+\code{total_wins} FCS cap, and it keeps every team whose division is not FBS
+out of CFP seeding (see \code{\link[=cfb_playoff_seeds]{cfb_playoff_seeds()}}) - with or without
+\code{rankings}, so an FCS team that won its only game against an FBS
+opponent (win pct 1.000) is never seeded. An \code{NA} division counts as
+unknown and is not excluded. Absent -> the FCS cap degrades to uncapped
+win totals (noted, see \code{tiebreak_notes} below) and seeding considers
+every listed team, as before; divisions are never guessed. The column
+is carried onto the standings rows. An optional \code{conf_division}
 column (e.g. \code{"East"}/\code{"West"}) turns on division-format ranking for a
 conference: each division is ranked separately (with that conference's
 registered procedure) and the division champions take \code{conf_rank} 1-2.
@@ -129,6 +137,7 @@ skipped.\tabular{lll}{
    \code{sim} / \code{season} \tab integer \tab Season or simulation ID (name follows the input). \cr
    \code{team} \tab character \tab Team name. \cr
    \code{conference} \tab character \tab Conference name (\code{"FBS Independents"} / \code{NA} = independent). \cr
+   \code{division} \tab character \tab Only when \code{teams} has a \code{division} column: the team's division as given there (non-FBS teams are never seeded). \cr
    \code{games} \tab integer \tab Games played (\code{REG} + \code{CONF_CHAMP}). \cr
    \code{wins} \tab integer \tab True win count (ties not counted). \cr
    \code{losses} \tab integer \tab True loss count. \cr
@@ -145,7 +154,7 @@ skipped.\tabular{lll}{
    \code{sos} \tab numeric \tab Strength of schedule, conference-REG-scoped: all conference opponents' conference wins divided by their conference games. Independents: \code{0.0}. \cr
    \code{conf_rank} \tab integer \tab Rank within the conference via the tiebreaker cascade (\code{NA} for independents). \cr
    \code{conf_champ} \tab logical \tab Conference champion flag (decided by the \code{CONF_CHAMP} game). \cr
-   \code{seed} \tab integer \tab CFP seed, only when \code{playoff_seeds} is not \code{NULL} (\code{NA} outside the field). \cr
+   \code{seed} \tab integer \tab CFP seed, only when \code{playoff_seeds} is not \code{NULL} (\code{NA} outside the field, and always \code{NA} for a non-FBS \code{division}). \cr
 }
 }
 \description{

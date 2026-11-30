@@ -14,7 +14,14 @@ cfb_playoff_seeds(
 \arguments{
 \item{standings}{A standings table as returned by \code{\link[=cfb_standings]{cfb_standings()}}
 (requires at least \code{team}, \code{conference}, \code{conf_champ}, \code{win_pct},
-\code{sov}, \code{sos}, \code{pd}, and a \code{sim} or \code{season} id column).}
+\code{sov}, \code{sos}, \code{pd}, and a \code{sim} or \code{season} id column). An optional
+\code{division} column - which \code{\link[=cfb_standings]{cfb_standings()}} carries over from its
+\code{teams} input - restricts seeding to FBS teams: a row whose \code{division}
+is anything other than \code{"FBS"} (compared without regard to case or surrounding spaces, so
+\code{"FCS"}, \code{"fcs"}, \code{"II"} all count) is never seeded, neither as an
+automatic qualifier nor at large, whatever its rank or record. \code{NA}
+counts as unknown and stays eligible; without the column every row is
+eligible.}
 
 \item{rankings}{Optional data frame with columns \code{team} and \code{rank}
 (1 = best), e.g. the CFP committee rankings. Teams missing from
@@ -32,7 +39,7 @@ schedule, point differential, and team name.}
 The \code{standings} input (all its columns unchanged; see
 \code{\link[=cfb_standings]{cfb_standings()}} for the column table) with one column added:\tabular{lll}{
    Column \tab Type \tab Description \cr
-   \code{seed} \tab integer \tab CFP seed in straight-seeding order; \code{NA} for teams outside the playoff field. \cr
+   \code{seed} \tab integer \tab CFP seed in straight-seeding order; \code{NA} for teams outside the playoff field and for every non-FBS \code{division} row. \cr
 }
 }
 \description{
@@ -50,7 +57,9 @@ guaranteed inclusion (the 2024-2025 rule).
 }
 
 Under both policies seeds are assigned strictly in ranking order
-(champions are not bumped up; straight seeding, 2025+).
+(champions are not bumped up; straight seeding, 2025+). Only FBS teams
+are seeded when \code{standings} carries a \code{division} column (see the
+\code{standings} argument).
 }
 \details{
 Under \code{autobid = "2025"}, if there are fewer than 5 conference champions

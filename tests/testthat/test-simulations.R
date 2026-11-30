@@ -342,3 +342,33 @@ test_that("a conf_game FALSE game stays out of simulated conference standings", 
   # still an A1 win in the overall record
   expect_equal(flagged$games[flagged$team == "A1"], plain$games[plain$team == "A1"])
 })
+
+test_that("simulations never seed a non-FBS team, with or without rankings", {
+  # Toy season + FCS team F1 (one played game, a win over FBS A4); weeks 3+
+  # of the FBS schedule are simulated. F1 stays 1-0 in every simulation.
+  games <- as.data.frame(cfb_games_example)
+  games <- rbind(games, data.frame(
+    sim = games$sim[1], week = 6L, game_type = "REG",
+    home_team = "A4", away_team = "F1", result = -10L, neutral = 0L
+  ))
+  games$result[games$week >= 3 & games$away_team != "F1"] <- NA
+  teams <- rbind(
+    as.data.frame(cfb_teams_example),
+    data.frame(team = "F1", conference = "Big Sky")
+  )
+  teams$division <- ifelse(teams$team == "F1", "FCS", "FBS")
+
+  run <- function(...) {
+    set.seed(7)
+    cfb_simulations(games, teams, simulations = 8, playoff_seeds = 4,
+                    chunks = 1, verbosity = "NONE", ...)
+  }
+  for (sim in list(run(), run(rankings = data.frame(team = "F1", rank = 1)))) {
+    f1 <- sim$overall[sim$overall$team == "F1", ]
+    expect_equal(f1$playoff, 0)
+    expect_true(all(is.na(sim$standings$seed[sim$standings$team == "F1"])))
+    expect_true(all(sim$standings$wins[sim$standings$team == "F1"] == 1))
+    # The field is still full: four FBS teams seeded in every simulation.
+    expect_true(all(table(sim$standings$sim[!is.na(sim$standings$seed)]) == 4L))
+  }
+})
