@@ -122,7 +122,7 @@ playoff bracket is simulated round by round.</p>
 <span>  tiebreaker_depth <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SOS"</span>, <span class="st">"PRE-SOV"</span>, <span class="st">"POINTS"</span>, <span class="st">"RANDOM"</span><span class="op">)</span>,</span>
 <span>  sim_include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"POST"</span>, <span class="st">"REG"</span><span class="op">)</span>,</span>
 <span>  rankings <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  autobid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2026"</span>, <span class="st">"2025"</span><span class="op">)</span>,</span>
+<span>  autobid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2026"</span>, <span class="st">"2025"</span>, <span class="st">"2024"</span><span class="op">)</span>,</span>
 <span>  tiebreaker_data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  chunks <span class="op">=</span> <span class="fl">8L</span>,</span>
 <span>  verbosity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MIN"</span>, <span class="st">"MAX"</span>, <span class="st">"NONE"</span><span class="op">)</span></span>
@@ -221,7 +221,8 @@ back to the per-simulation standings ordering (see
 
 <dt id="arg-autobid">autobid<a class="anchor" aria-label="anchor" href="#arg-autobid"></a></dt>
 <dd><p>CFP automatic-qualifier policy passed to
-<code><a href="cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code>: <code>"2026"</code> (default, current rule) or <code>"2025"</code>.</p></dd>
+<code><a href="cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code>: <code>"2026"</code> (default, current rule),
+<code>"2025"</code> or <code>"2024"</code>.</p></dd>
 
 
 <dt id="arg-tiebreaker-data">tiebreaker_data<a class="anchor" aria-label="anchor" href="#arg-tiebreaker-data"></a></dt>

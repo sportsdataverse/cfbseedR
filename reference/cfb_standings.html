@@ -234,9 +234,10 @@ always run in full.</p></dd>
 
 <dt id="arg-autobid">autobid<a class="anchor" aria-label="anchor" href="#arg-autobid"></a></dt>
 <dd><p>CFP automatic-qualifier policy passed to
-<code><a href="cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code>, <code>"2026"</code> or <code>"2025"</code>. The default, <code>NULL</code>, picks
-it by season: with a <code>season</code> id column, seasons before 2026 use
-<code>"2025"</code> and 2026 onwards <code>"2026"</code>; plain <code>sim</code> ids use the current
+<code><a href="cfb_playoff_seeds.html">cfb_playoff_seeds()</a></code>, <code>"2026"</code>, <code>"2025"</code> or <code>"2024"</code>. The default,
+<code>NULL</code>, picks it by season: with a <code>season</code> id column, seasons through
+2024 use <code>"2024"</code>, 2025 uses <code>"2025"</code> and 2026 onwards <code>"2026"</code>; plain
+<code>sim</code> ids use the current
 rule, <code>"2026"</code>. Ignored when <code>playoff_seeds</code> is <code>NULL</code>.</p></dd>
 
 
