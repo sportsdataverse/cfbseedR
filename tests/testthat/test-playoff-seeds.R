@@ -141,8 +141,9 @@ test_that("cfb_standings(playoff_seeds =) passes autobid through and keys it by 
   # by `...`, so every call seeded under the 2026 rule).
   expect_identical(seeded(season_games(2025), autobid = "2025"), rule("2025"))
   expect_identical(seeded(season_games(2025), autobid = "2026"), rule("2026"))
-  # Unset, it follows the season: pre-2026 seasons get the 2025 rule, 2026+
-  # and plain `sim` ids (the current rules) get the 2026 rule.
+  # Unset, it follows the season: through 2024 the 2024 rule, 2025 its own,
+  # 2026+ and plain `sim` ids (the current rules) the 2026 rule.
+  expect_identical(seeded(season_games(2024)), rule("2024"))
   expect_identical(seeded(season_games(2025)), rule("2025"))
   expect_identical(seeded(season_games(2026)), rule("2026"))
   expect_identical(seeded(load_toy_games()), rule("2026"))

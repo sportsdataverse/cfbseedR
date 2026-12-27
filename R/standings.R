@@ -347,8 +347,8 @@ cfb_standings <- function(games,
 #'   first-round byes), whatever their rank.
 #'
 #' From 2025 seeds are assigned strictly in ranking order (straight seeding:
-#' champions are not bumped up). Only FBS teams are seeded when `standings` carries a `division` column (see the
-#' `standings` argument).
+#' champions are not bumped up). Only FBS teams are seeded when `standings`
+#' carries a `division` column (see the `standings` argument).
 #'
 #' @param standings A standings table as returned by [cfb_standings()]
 #'   (requires at least `team`, `conference`, `conf_champ`, `win_pct`,
@@ -371,8 +371,8 @@ cfb_standings <- function(games,
 #'   or `"2024"` - see Description.
 #'
 #' @details
-#' Under `autobid = "2025"` and `"2024"`, if there are fewer than 5 conference champions
-#' all champions are guaranteed (capped at `playoff_seeds`). Under every
+#' Under `autobid = "2025"` and `"2024"`, if there are fewer than 5 conference
+#' champions all champions are guaranteed (capped at `playoff_seeds`). Under every
 #' policy a guaranteed team ranked outside the top `playoff_seeds`
 #' displaces the lowest-ranked at-large team and is seeded by its rank
 #' order within the field (unless it is one of the four champions on top in

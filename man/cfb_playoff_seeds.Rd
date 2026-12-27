@@ -59,12 +59,12 @@ first-round byes), whatever their rank.
 }
 
 From 2025 seeds are assigned strictly in ranking order (straight seeding:
-champions are not bumped up). Only FBS teams are seeded when \code{standings} carries a \code{division} column (see the
-\code{standings} argument).
+champions are not bumped up). Only FBS teams are seeded when \code{standings}
+carries a \code{division} column (see the \code{standings} argument).
 }
 \details{
-Under \code{autobid = "2025"} and \code{"2024"}, if there are fewer than 5 conference champions
-all champions are guaranteed (capped at \code{playoff_seeds}). Under every
+Under \code{autobid = "2025"} and \code{"2024"}, if there are fewer than 5 conference
+champions all champions are guaranteed (capped at \code{playoff_seeds}). Under every
 policy a guaranteed team ranked outside the top \code{playoff_seeds}
 displaces the lowest-ranked at-large team and is seeded by its rank
 order within the field (unless it is one of the four champions on top in
