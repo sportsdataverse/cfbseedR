@@ -165,20 +165,22 @@ attr(sec_standings, "tiebreak_notes")
 
 ## CFP-12 seeding and the `autobid` policy
 
-`cfb_playoff_seeds()` always uses **straight seeding** - the field is
+From 2025 the playoff uses **straight seeding** - the field is
 ordered strictly by committee rank, and champions are never bumped up to
-the top-4 seeds (that was the pre-2025 rule). What changes between seasons
-is *who is guaranteed a place*, which is the `autobid` argument:
+the top-4 seeds. The other thing that changes between seasons
+is *who is guaranteed a place*. The `autobid` argument covers both:
 
 * `autobid = "2026"` (the default, today's rule): the **ACC, Big 12, Big
   Ten and SEC champions are in regardless of their ranking**, the
   **highest-ranked Group-of-6 team** is in whether or not it won its
   conference, and **Notre Dame** is in when ranked inside the field.
 * `autobid = "2025"`: the 5 highest-ranked **conference champions** are
-  guaranteed (fewer if fewer champions exist) - the 2024-2025 rule.
+  guaranteed (fewer if fewer champions exist).
+* `autobid = "2024"`: the same field as `"2025"`, but the 4 highest-ranked
+  champions take seeds 1 to 4 and the first-round byes.
 
-Under either policy the remaining places go to the best-ranked at-large
-teams, and the whole field is then seeded in rank order.
+The remaining places go to the best-ranked at-large teams, and the field
+(in 2024, the other eight teams) is then seeded in rank order.
 
 A synthetic 16-team example with 6 conference champions shows the
 guarantee and the straight ordering; champion `F1` (ranked 14th) displaces
@@ -304,7 +306,7 @@ the toy data, and the sums will say so immediately.
 
 Because the tiebreaker registry is season-scoped, feeding a `season` column
 of 2024 or 2025 ranks those seasons under the rules that were in force at
-the time, while `autobid = "2025"` / `"2026"` selects the CFP era
+the time, while `autobid = "2024"` / `"2025"` / `"2026"` selects the CFP era
 independently. The [tiebreakers cookbook](https://cfbseedR.sportsdataverse.org/articles/tiebreakers-and-cfp.html)
 works through what changes when you flip each of them.
 

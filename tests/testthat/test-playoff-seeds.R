@@ -141,8 +141,9 @@ test_that("cfb_standings(playoff_seeds =) passes autobid through and keys it by 
   # by `...`, so every call seeded under the 2026 rule).
   expect_identical(seeded(season_games(2025), autobid = "2025"), rule("2025"))
   expect_identical(seeded(season_games(2025), autobid = "2026"), rule("2026"))
-  # Unset, it follows the season: pre-2026 seasons get the 2025 rule, 2026+
-  # and plain `sim` ids (the current rules) get the 2026 rule.
+  # Unset, it follows the season: through 2024 the 2024 rule, 2025 its own,
+  # 2026+ and plain `sim` ids (the current rules) the 2026 rule.
+  expect_identical(seeded(season_games(2024)), rule("2024"))
   expect_identical(seeded(season_games(2025)), rule("2025"))
   expect_identical(seeded(season_games(2026)), rule("2026"))
   expect_identical(seeded(load_toy_games()), rule("2026"))
@@ -264,4 +265,31 @@ test_that("too many playoff_seeds names the seed-eligible count and why", {
                   verbosity = "NONE"),
     "division"
   )
+})
+
+test_that("2024 gives seeds 1 to 4 to the four highest-ranked champions", {
+  dir <- test_path("fixtures", "cfb_2024_committee")
+  games <- read.csv(file.path(dir, "games.csv"))
+  teams <- read.csv(file.path(dir, "teams.csv"))
+  rankings <- subset(teams, !is.na(committee_rank))
+  rankings <- data.frame(team = rankings$team, rank = rankings$committee_rank)
+  field <- function(st) st$team[order(st$seed, na.last = NA)]
+  seeded <- cfb_standings(games, teams[c("team", "conference", "division")],
+                          playoff_seeds = 12, rankings = rankings,
+                          verbosity = "NONE")
+  # the real bracket
+  bracket <- c(
+    "Oregon", "Georgia", "Boise State", "Arizona State", "Texas", "Penn State",
+    "Notre Dame", "Ohio State", "Tennessee", "Indiana", "SMU", "Clemson"
+  )
+  expect_identical(field(seeded), bracket)
+  seeded$seed <- NULL
+  expect_identical(
+    field(cfb_playoff_seeds(seeded, rankings = rankings, autobid = "2024")),
+    bracket
+  )
+  # the 2025 rule takes the same 12 teams and seeds them straight
+  straight <- field(cfb_playoff_seeds(seeded, rankings = rankings, autobid = "2025"))
+  expect_setequal(straight, bracket)
+  expect_identical(straight[1:4], c("Oregon", "Georgia", "Texas", "Penn State"))
 })

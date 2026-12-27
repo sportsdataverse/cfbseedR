@@ -100,9 +100,10 @@ always run in full.}
 \code{playoff_seeds} is \code{NULL}.}
 
 \item{autobid}{CFP automatic-qualifier policy passed to
-\code{\link[=cfb_playoff_seeds]{cfb_playoff_seeds()}}, \code{"2026"} or \code{"2025"}. The default, \code{NULL}, picks
-it by season: with a \code{season} id column, seasons before 2026 use
-\code{"2025"} and 2026 onwards \code{"2026"}; plain \code{sim} ids use the current
+\code{\link[=cfb_playoff_seeds]{cfb_playoff_seeds()}}, \code{"2026"}, \code{"2025"} or \code{"2024"}. The default,
+\code{NULL}, picks it by season: with a \code{season} id column, seasons through
+2024 use \code{"2024"}, 2025 uses \code{"2025"} and 2026 onwards \code{"2026"}; plain
+\code{sim} ids use the current
 rule, \code{"2026"}. Ignored when \code{playoff_seeds} is \code{NULL}.}
 
 \item{tiebreaker_data}{Optional named list of external inputs for the

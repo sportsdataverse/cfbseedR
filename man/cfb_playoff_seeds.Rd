@@ -8,7 +8,7 @@ cfb_playoff_seeds(
   standings,
   rankings = NULL,
   playoff_seeds = 12L,
-  autobid = c("2026", "2025")
+  autobid = c("2026", "2025", "2024")
 )
 }
 \arguments{
@@ -32,19 +32,18 @@ schedule, point differential, and team name.}
 
 \item{playoff_seeds}{Number of playoff spots (default 12).}
 
-\item{autobid}{Automatic-qualifier policy, \code{"2026"} (default) or
-\code{"2025"} - see Description.}
+\item{autobid}{Selection and seeding policy, \code{"2026"} (default), \code{"2025"}
+or \code{"2024"} - see Description.}
 }
 \value{
 The \code{standings} input (all its columns unchanged; see
 \code{\link[=cfb_standings]{cfb_standings()}} for the column table) with one column added:\tabular{lll}{
    Column \tab Type \tab Description \cr
-   \code{seed} \tab integer \tab CFP seed in straight-seeding order; \code{NA} for teams outside the playoff field and for every non-FBS \code{division} row. \cr
+   \code{seed} \tab integer \tab CFP seed; \code{NA} for teams outside the playoff field and for every non-FBS \code{division} row. \cr
 }
 }
 \description{
-Implements 12-team CFP \strong{straight seeding} with a season-keyed
-automatic-qualifier policy:
+Selects and seeds the 12-team CFP field with a season-keyed policy:
 \itemize{
 \item \code{autobid = "2026"} (default, current rule): the ACC, Big 12, Big Ten
 and SEC champions are in \strong{regardless of ranking}; the highest-ranked
@@ -53,20 +52,23 @@ West, Pac-12, Sun Belt) is in whether or not it won its conference;
 and Notre Dame (team \code{"Notre Dame"}, or ESPN id \code{"87"} in an id-keyed
 table) is in if ranked inside the top \code{playoff_seeds}.
 \item \code{autobid = "2025"}: the 5 highest-ranked conference champions are
-guaranteed inclusion (the 2024-2025 rule).
+guaranteed inclusion.
+\item \code{autobid = "2024"}: the same field as \code{"2025"}, but the 4
+highest-ranked conference champions take seeds 1 to 4 (and the
+first-round byes), whatever their rank.
 }
 
-Under both policies seeds are assigned strictly in ranking order
-(champions are not bumped up; straight seeding, 2025+). Only FBS teams
-are seeded when \code{standings} carries a \code{division} column (see the
-\code{standings} argument).
+From 2025 seeds are assigned strictly in ranking order (straight seeding:
+champions are not bumped up). Only FBS teams are seeded when \code{standings}
+carries a \code{division} column (see the \code{standings} argument).
 }
 \details{
-Under \code{autobid = "2025"}, if there are fewer than 5 conference champions
-all champions are guaranteed (capped at \code{playoff_seeds}). Under either
+Under \code{autobid = "2025"} and \code{"2024"}, if there are fewer than 5 conference
+champions all champions are guaranteed (capped at \code{playoff_seeds}). Under every
 policy a guaranteed team ranked outside the top \code{playoff_seeds}
 displaces the lowest-ranked at-large team and is seeded by its rank
-order within the field. Conference names are matched against both cfbd
+order within the field (unless it is one of the four champions on top in
+\code{"2024"}). Conference names are matched against both cfbd
 and short spellings (e.g. \code{"American Athletic"} / \code{"American"}).
 }
 \examples{

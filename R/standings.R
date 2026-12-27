@@ -84,9 +84,10 @@
 #'   `team` and `rank`, passed to [cfb_playoff_seeds()]. Ignored when
 #'   `playoff_seeds` is `NULL`.
 #' @param autobid CFP automatic-qualifier policy passed to
-#'   [cfb_playoff_seeds()], `"2026"` or `"2025"`. The default, `NULL`, picks
-#'   it by season: with a `season` id column, seasons before 2026 use
-#'   `"2025"` and 2026 onwards `"2026"`; plain `sim` ids use the current
+#'   [cfb_playoff_seeds()], `"2026"`, `"2025"` or `"2024"`. The default,
+#'   `NULL`, picks it by season: with a `season` id column, seasons through
+#'   2024 use `"2024"`, 2025 uses `"2025"` and 2026 onwards `"2026"`; plain
+#'   `sim` ids use the current
 #'   rule, `"2026"`. Ignored when `playoff_seeds` is `NULL`.
 #' @param tiebreaker_data Optional named list of external inputs for the
 #'   official registry rungs. Supported: `analytics_ratings`, a data frame
@@ -242,7 +243,7 @@ cfb_standings <- function(games,
                           tiebreaker_data = NULL,
                           verbosity = c("MIN", "MAX", "NONE")) {
   ranks <- rlang::arg_match(ranks)
-  if (!is.null(autobid)) autobid <- rlang::arg_match(autobid, c("2026", "2025"))
+  if (!is.null(autobid)) autobid <- rlang::arg_match(autobid, c("2026", "2025", "2024"))
   tiebreaker_depth <- rlang::arg_match(tiebreaker_depth)
   depth <- switch(tiebreaker_depth,
     "RANDOM" = 0L, "PRE-SOV" = 1L, "SOS" = 2L, "POINTS" = 3L
@@ -301,6 +302,8 @@ cfb_standings <- function(games,
       season <- if (is.null(seasons_by_sim)) NA else seasons_by_sim[[as.character(st$sim[1])]]
       rule <- if (!is.null(autobid)) {
         autobid
+      } else if (!is.na(season) && season < 2025) {
+        "2024"
       } else if (!is.na(season) && season < 2026) {
         "2025"
       } else {
@@ -329,8 +332,7 @@ cfb_standings <- function(games,
 #' Compute College Football Playoff Seeds
 #'
 #' @description
-#' Implements 12-team CFP **straight seeding** with a season-keyed
-#' automatic-qualifier policy:
+#' Selects and seeds the 12-team CFP field with a season-keyed policy:
 #'
 #' * `autobid = "2026"` (default, current rule): the ACC, Big 12, Big Ten
 #'   and SEC champions are in **regardless of ranking**; the highest-ranked
@@ -339,12 +341,14 @@ cfb_standings <- function(games,
 #'   and Notre Dame (team `"Notre Dame"`, or ESPN id `"87"` in an id-keyed
 #'   table) is in if ranked inside the top `playoff_seeds`.
 #' * `autobid = "2025"`: the 5 highest-ranked conference champions are
-#'   guaranteed inclusion (the 2024-2025 rule).
+#'   guaranteed inclusion.
+#' * `autobid = "2024"`: the same field as `"2025"`, but the 4
+#'   highest-ranked conference champions take seeds 1 to 4 (and the
+#'   first-round byes), whatever their rank.
 #'
-#' Under both policies seeds are assigned strictly in ranking order
-#' (champions are not bumped up; straight seeding, 2025+). Only FBS teams
-#' are seeded when `standings` carries a `division` column (see the
-#' `standings` argument).
+#' From 2025 seeds are assigned strictly in ranking order (straight seeding:
+#' champions are not bumped up). Only FBS teams are seeded when `standings`
+#' carries a `division` column (see the `standings` argument).
 #'
 #' @param standings A standings table as returned by [cfb_standings()]
 #'   (requires at least `team`, `conference`, `conf_champ`, `win_pct`,
@@ -363,15 +367,16 @@ cfb_standings <- function(games,
 #'   ordered by win percentage, then strength of victory, strength of
 #'   schedule, point differential, and team name.
 #' @param playoff_seeds Number of playoff spots (default 12).
-#' @param autobid Automatic-qualifier policy, `"2026"` (default) or
-#'   `"2025"` - see Description.
+#' @param autobid Selection and seeding policy, `"2026"` (default), `"2025"`
+#'   or `"2024"` - see Description.
 #'
 #' @details
-#' Under `autobid = "2025"`, if there are fewer than 5 conference champions
-#' all champions are guaranteed (capped at `playoff_seeds`). Under either
+#' Under `autobid = "2025"` and `"2024"`, if there are fewer than 5 conference
+#' champions all champions are guaranteed (capped at `playoff_seeds`). Under every
 #' policy a guaranteed team ranked outside the top `playoff_seeds`
 #' displaces the lowest-ranked at-large team and is seeded by its rank
-#' order within the field. Conference names are matched against both cfbd
+#' order within the field (unless it is one of the four champions on top in
+#' `"2024"`). Conference names are matched against both cfbd
 #' and short spellings (e.g. `"American Athletic"` / `"American"`).
 #'
 #' @return The `standings` input (all its columns unchanged; see
@@ -379,7 +384,7 @@ cfb_standings <- function(games,
 #'
 #' | Column | Type | Description |
 #' |---|---|---|
-#' | `seed` | integer | CFP seed in straight-seeding order; `NA` for teams outside the playoff field and for every non-FBS `division` row. |
+#' | `seed` | integer | CFP seed; `NA` for teams outside the playoff field and for every non-FBS `division` row. |
 #'
 #' @examples
 #' games <- cfb_games_example
@@ -394,7 +399,7 @@ cfb_standings <- function(games,
 #'   the nflseedR original: <https://nflseedr.com>
 #' @export
 cfb_playoff_seeds <- function(standings, rankings = NULL, playoff_seeds = 12L,
-                              autobid = c("2026", "2025")) {
+                              autobid = c("2026", "2025", "2024")) {
   autobid <- rlang::arg_match(autobid)
   standings <- tibble::as_tibble(standings)
   id_col <- if ("sim" %in% names(standings)) "sim" else "season"
@@ -445,7 +450,7 @@ cfb_playoff_seeds <- function(standings, rankings = NULL, playoff_seeds = 12L,
     # at-large pick.
     teams_ordered <- st$team[ord[seedable[ord]]]
     champs <- st$team[st$conf_champ == TRUE]
-    if (autobid == "2025") {
+    if (autobid %in% c("2025", "2024")) {
       # 2024-2025 rule: the 5 highest-ranked conference champions.
       champs_ordered <- teams_ordered[teams_ordered %in% champs]
       auto <- head(champs_ordered, min(5L, playoff_seeds))
@@ -482,6 +487,8 @@ cfb_playoff_seeds <- function(standings, rankings = NULL, playoff_seeds = 12L,
     field <- c(auto, head(at_large, playoff_seeds - length(auto)))
     # Straight seeding: seed in overall order among the field
     field_ordered <- teams_ordered[teams_ordered %in% field]
+    # 2024 only: the 4 highest-ranked champions come first, with the byes
+    if (autobid == "2024") field_ordered <- union(head(auto, 4L), field_ordered)
     st$seed <- match(st$team, field_ordered)
     st
   }
