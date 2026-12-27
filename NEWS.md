@@ -2,6 +2,17 @@
 
 ## Changes that alter computed results
 
+* The 2024 season is seeded by its own rule: the four highest-ranked
+  conference champions take seeds 1 to 4 (and the first-round byes), and the
+  other eight teams follow in ranking order. `cfb_standings(playoff_seeds = )`
+  picks it for a `season` column of 2024 or earlier, and
+  `cfb_playoff_seeds()` and `cfb_simulations()` take it as
+  `autobid = "2024"`. Before, 2024 was seeded straight by ranking, the 2025
+  rule: with the committee's final ranking, Boise State was the 9 seed and
+  Arizona State the 11, where the real bracket had them 3 and 4. The 12
+  teams selected do not change. `autobid = "2025"` and `"2026"` are as
+  before.
+
 * CFP seeding is now restricted to FBS teams when `teams` has the optional
   `division` column. A team whose `division` is anything other than `"FBS"`
   (compared without regard to case or surrounding spaces, so cfbfastR's `classification` values

@@ -43,14 +43,15 @@ Internal engine helpers live in `R/standings_utils.R` (mirrors nflseedR's
   the overall record and decide `conf_champ`, but do NOT count toward the
   conference record/rank. CONF_CHAMP matchups are simulated as scheduled,
   never re-derived from simulated standings.
-- **Straight seeding + season-keyed auto-bids:** seeds are assigned
-  strictly in ranking order — champions are never bumped into the top 4.
+- **Straight seeding + season-keyed auto-bids:** from 2025 seeds are assigned
+  strictly in ranking order — champions are never bumped into the top 4. In
+  2024 (`autobid = "2024"`) the 4 highest-ranked champions took seeds 1 to 4.
   `autobid = "2026"` (default): ACC/Big 12/Big Ten/SEC champions in
   regardless of ranking + the highest-ranked Group-of-6 team (champion not
   required) + Notre Dame (name or ESPN id `"87"`) when ranked inside the
   field. `autobid = "2025"`: the 5 highest-ranked conference champions.
   `cfb_standings(playoff_seeds =)` with `autobid = NULL` picks the rule per
-  `season` id (pre-2026 -> `"2025"`), plain `sim` ids get `"2026"`;
+  `season` id (through 2024 -> `"2024"`, 2025 -> `"2025"`), plain `sim` ids get `"2026"`;
   `cfb_simulations()` takes an explicit `autobid` (default `"2026"`).
 - **Season-scoped tiebreaker registry:** `CONFERENCE_TIEBREAKERS` entries
   are lists of dated epochs resolved per season (`season` ids) or to the

@@ -265,3 +265,30 @@ test_that("too many playoff_seeds names the seed-eligible count and why", {
     "division"
   )
 })
+
+test_that("2024 gives seeds 1 to 4 to the four highest-ranked champions", {
+  dir <- test_path("fixtures", "cfb_2024_committee")
+  games <- read.csv(file.path(dir, "games.csv"))
+  teams <- read.csv(file.path(dir, "teams.csv"))
+  rankings <- subset(teams, !is.na(committee_rank))
+  rankings <- data.frame(team = rankings$team, rank = rankings$committee_rank)
+  field <- function(st) st$team[order(st$seed, na.last = NA)]
+  seeded <- cfb_standings(games, teams[c("team", "conference", "division")],
+                          playoff_seeds = 12, rankings = rankings,
+                          verbosity = "NONE")
+  # the real bracket
+  bracket <- c(
+    "Oregon", "Georgia", "Boise State", "Arizona State", "Texas", "Penn State",
+    "Notre Dame", "Ohio State", "Tennessee", "Indiana", "SMU", "Clemson"
+  )
+  expect_identical(field(seeded), bracket)
+  seeded$seed <- NULL
+  expect_identical(
+    field(cfb_playoff_seeds(seeded, rankings = rankings, autobid = "2024")),
+    bracket
+  )
+  # the 2025 rule takes the same 12 teams and seeds them straight
+  straight <- field(cfb_playoff_seeds(seeded, rankings = rankings, autobid = "2025"))
+  expect_setequal(straight, bracket)
+  expect_identical(straight[1:4], c("Oregon", "Georgia", "Texas", "Penn State"))
+})

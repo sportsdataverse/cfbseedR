@@ -14,7 +14,7 @@ cfb_simulations(
   tiebreaker_depth = c("SOS", "PRE-SOV", "POINTS", "RANDOM"),
   sim_include = c("POST", "REG"),
   rankings = NULL,
-  autobid = c("2026", "2025"),
+  autobid = c("2026", "2025", "2024"),
   tiebreaker_data = NULL,
   chunks = 8L,
   verbosity = c("MIN", "MAX", "NONE")
@@ -96,7 +96,8 @@ back to the per-simulation standings ordering (see
 \code{\link[=cfb_playoff_seeds]{cfb_playoff_seeds()}}).}
 
 \item{autobid}{CFP automatic-qualifier policy passed to
-\code{\link[=cfb_playoff_seeds]{cfb_playoff_seeds()}}: \code{"2026"} (default, current rule) or \code{"2025"}.}
+\code{\link[=cfb_playoff_seeds]{cfb_playoff_seeds()}}: \code{"2026"} (default, current rule),
+\code{"2025"} or \code{"2024"}.}
 
 \item{tiebreaker_data}{Optional named list of external tiebreaker inputs
 (\code{analytics_ratings}, \code{cfp_rankings}, \code{apr}), held static across

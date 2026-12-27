@@ -32,7 +32,8 @@
 #'   back to the per-simulation standings ordering (see
 #'   [cfb_playoff_seeds()]).
 #' @param autobid CFP automatic-qualifier policy passed to
-#'   [cfb_playoff_seeds()]: `"2026"` (default, current rule) or `"2025"`.
+#'   [cfb_playoff_seeds()]: `"2026"` (default, current rule),
+#'   `"2025"` or `"2024"`.
 #' @param tiebreaker_data Optional named list of external tiebreaker inputs
 #'   (`analytics_ratings`, `cfp_rankings`, `apr`), held static across
 #'   simulations - see [cfb_standings()]. Missing inputs skip their rungs
@@ -97,7 +98,7 @@ cfb_simulations <- function(games,
                             tiebreaker_depth = c("SOS", "PRE-SOV", "POINTS", "RANDOM"),
                             sim_include = c("POST", "REG"),
                             rankings = NULL,
-                            autobid = c("2026", "2025"),
+                            autobid = c("2026", "2025", "2024"),
                             tiebreaker_data = NULL,
                             chunks = 8L,
                             verbosity = c("MIN", "MAX", "NONE")) {

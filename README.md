@@ -161,7 +161,9 @@ after `nflseedR_compute_results()`, with
     12 / Big Ten / SEC champions in regardless of ranking, plus the
     highest-ranked Group-of-6 team (champion or not) and Notre Dame when
     ranked inside the field; `"2025"` keeps the five-best-champions
-    rule. The field is seeded strictly by committee rank (`rankings`).
+    rule, and `"2024"` also gives the four best champions seeds 1 to 4.
+    From 2025 the field is seeded strictly by committee rank
+    (`rankings`).
 
 ## **Documented simplifications vs. real CFB / nflseedR**
 
